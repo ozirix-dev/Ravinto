@@ -8,3 +8,7 @@ markdown: kramdown
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+exclude:
+  - tmp/
+  - scripts/nutrition/
+  - tests/nutrition/
