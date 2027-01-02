@@ -804,7 +804,14 @@ test('output paths cannot overwrite inputs through Windows case aliases', () => 
     assert.equal(fs.existsSync(path.join(output, 'changes.jsonl')), false);
     assert.equal(fs.existsSync(path.join(output, 'summary.md')), false);
   } else {
-    writeReport(report, output, [aliasInput]);
+    assert.throws(
+      () => writeReport(report, output, [aliasInput]),
+      /unexpected entries/,
+    );
+    assert.equal(fs.readFileSync(aliasInput, 'utf8'), 'INPUT');
+    assert.equal(sha256(fs.readFileSync(aliasInput)), before);
+    assert.equal(fs.existsSync(path.join(output, 'changes.jsonl')), false);
+    assert.equal(fs.existsSync(path.join(output, 'summary.md')), false);
   }
 });
 
