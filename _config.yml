@@ -9,6 +9,13 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
   - tmp/
   - scripts/nutrition/
   - tests/nutrition/
