@@ -79,6 +79,10 @@ jobs:
         if: steps.scope.outputs.level == 'ui' || steps.scope.outputs.level == 'full'
         run: npm ci
 
+      - name: Seed nutrition publication exclusion probe
+        if: steps.scope.outputs.level != 'docs'
+        run: npm run prepare:nutrition-site-probe
+
       - name: Build production site
         if: steps.scope.outputs.level != 'docs'
         run: bundle exec jekyll build
@@ -87,7 +91,7 @@ jobs:
 
       - name: Check article metadata and sitemap
         if: steps.scope.outputs.level != 'docs'
-        run: npm test
+        run: npm test && npm run check:nutrition-site
 
       - name: Install Playwright browser
         if: steps.scope.outputs.level == 'ui' || steps.scope.outputs.level == 'full'

@@ -2,7 +2,12 @@
   "name": "ravinto-site-checks",
   "private": true,
   "scripts": {
-    "test": "npm run check:content && npm run check:sitemap",
+    "test": "npm run test:nutrition && npm run check:content && npm run check:sitemap",
+    "test:nutrition": "node --test tests/nutrition/compare.test.js",
+    "prepare:nutrition-site-probe": "node scripts/nutrition/prepare_site_probe.js",
+    "check:nutrition-site": "node scripts/nutrition/check_site_probe.js",
+    "nutrition:compare": "node scripts/nutrition/compare.js",
+    "nutrition:validate": "node scripts/nutrition/validate.js",
     "check:content": "ruby scripts/check_articles.rb",
     "check:sitemap": "ruby scripts/check_sitemap.rb",
     "test:install-browsers": "playwright install chromium",

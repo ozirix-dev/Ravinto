@@ -15,6 +15,9 @@ bundle exec jekyll build
 npm test
 ```
 
+Ravinnon Reseptit-lähdevertailun käyttö ja hyväksymisportit on kuvattu
+tiedostossa [`docs/nutrition-reference-comparison.md`](docs/nutrition-reference-comparison.md).
+
 For a production-mode build, set `JEKYLL_ENV=production` before running
 `bundle exec jekyll build` (in PowerShell: `$env:JEKYLL_ENV = "production"`).
 
